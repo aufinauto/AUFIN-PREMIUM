@@ -36,7 +36,7 @@ export default function InterestForm({ carLabel }: { carLabel: string }) {
 
   if (status === "success") {
     return (
-      <div id="zajem" className="scroll-mt-24 border border-stone-200 bg-white p-8 text-center">
+      <div id="zajem" className="scroll-mt-24 border border-stone-200 bg-surface p-8 text-center">
         <p className="font-display text-2xl text-graphite">Děkujeme za zprávu.</p>
         <p className="mt-3 font-sans text-sm text-graphite-soft">
           Ozveme se vám co nejdříve na uvedený kontakt.
@@ -46,7 +46,7 @@ export default function InterestForm({ carLabel }: { carLabel: string }) {
   }
 
   return (
-    <form id="zajem" onSubmit={handleSubmit} className="scroll-mt-24 border border-stone-200 bg-white p-6 sm:p-8">
+    <form id="zajem" onSubmit={handleSubmit} className="scroll-mt-24 border border-stone-200 bg-surface p-6 sm:p-8">
       <p className="font-sans text-sm text-graphite-soft">
         {carLabel} — dejte nám vědět a ozveme se vám zpět.
       </p>
@@ -95,7 +95,7 @@ export default function InterestForm({ carLabel }: { carLabel: string }) {
       <button
         type="submit"
         disabled={status === "submitting" || !gdpr}
-        className="mt-6 flex w-full items-center justify-center bg-graphite px-6 py-3.5 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent disabled:opacity-40 sm:w-auto sm:px-10"
+        className="rounded-full mt-6 flex w-full items-center justify-center bg-graphite px-6 py-3.5 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent disabled:opacity-40 sm:w-auto sm:px-10"
       >
         {status === "submitting" ? "Odesílám…" : "Odeslat poptávku"}
       </button>

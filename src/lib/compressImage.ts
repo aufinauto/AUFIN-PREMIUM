@@ -25,6 +25,7 @@ export async function compressImage(
     // JPEG has no alpha — paint white first so transparent PNGs don't turn black.
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, width, height);
+    ctx.imageSmoothingQuality = "high";
     ctx.drawImage(bitmap, 0, 0, width, height);
     bitmap.close?.();
 

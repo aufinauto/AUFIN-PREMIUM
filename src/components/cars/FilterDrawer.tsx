@@ -68,7 +68,7 @@ export default function FilterDrawer({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-white"
+            className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-surface"
           >
             <div className="flex items-center justify-between border-b border-stone-200 px-6 py-5">
               <h2 className="font-display text-xl text-graphite">Všechny filtry</h2>
@@ -239,7 +239,7 @@ export default function FilterDrawer({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 bg-graphite px-6 py-3.5 text-center font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent sm:flex-none"
+                className="rounded-full flex-1 bg-graphite px-6 py-3.5 text-center font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent sm:flex-none"
               >
                 Zobrazit vozy
               </button>

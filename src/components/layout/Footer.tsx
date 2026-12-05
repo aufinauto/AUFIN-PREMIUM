@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import HomeLogoLink from "@/components/ui/HomeLogoLink";
+import LogoMark from "@/components/ui/LogoMark";
 
 const columns = [
   {
@@ -49,13 +50,16 @@ export default function Footer() {
   if (pathname?.startsWith("/admin")) return null;
 
   return (
-    <footer className="bg-graphite text-white">
+    <footer className="bg-ink text-white">
       <div className="mx-auto max-w-[1440px] px-6 py-12 lg:py-20 lg:px-10">
         <div className="grid grid-cols-2 gap-6 lg:grid-cols-[1.6fr_1fr_1fr] lg:gap-14">
           <div className="col-span-2 lg:col-span-1">
-            <HomeLogoLink className="flex items-center font-sans text-[26px] tracking-tight transition-opacity duration-300 hover:opacity-70">
-              <span className="font-extrabold">ICON</span>
-              <span className="font-light">cars</span>
+            <HomeLogoLink className="flex items-center gap-3 font-sans text-[26px] tracking-tight transition-opacity duration-300 hover:opacity-70">
+              <LogoMark className="h-10 w-10" circle="#ffffff" wheel="#17181a" />
+              <span>
+                <span className="font-extrabold">ICON</span>
+                <span className="font-light">cars</span>
+              </span>
             </HomeLogoLink>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/55">
               ICONcars je pražský prodejce prémiových a sportovních vozů.

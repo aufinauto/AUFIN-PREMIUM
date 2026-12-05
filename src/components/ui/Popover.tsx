@@ -48,7 +48,7 @@ export default function Popover({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className={`absolute top-[calc(100%+10px)] z-30 min-w-[240px] border border-stone-200 bg-white p-4 shadow-[0_20px_60px_-15px_rgba(23,24,26,0.18)] ${
+            className={`absolute top-[calc(100%+10px)] z-30 min-w-[240px] rounded-2xl border border-stone-200 bg-surface p-5 shadow-[0_20px_60px_-15px_rgba(23,24,26,0.2)] ${
               align === "right" ? "right-0" : "left-0"
             } ${panelClassName}`}
             onClick={(e) => e.stopPropagation()}

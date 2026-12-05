@@ -8,7 +8,7 @@ const PHONE_DISPLAY = "+420 704 901 148";
 
 export default function PricePanel({ car }: { car: Car }) {
   return (
-    <div className="border border-stone-200 bg-white p-6 sm:p-8">
+    <div className="border border-stone-200 bg-surface p-6 sm:p-8">
       <StatusBadge status={car.status} />
 
       <div className="mt-4">
@@ -27,14 +27,14 @@ export default function PricePanel({ car }: { car: Car }) {
 
       <div className="mt-7 flex flex-col gap-3">
         <Link
-          href={`/financovani?vuz=${car.slug}`}
-          className="flex items-center justify-center bg-graphite px-6 py-3.5 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent"
+          href="#financovani"
+          className="rounded-full flex items-center justify-center bg-graphite px-6 py-3.5 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent"
         >
           Financování
         </Link>
         <a
           href="#zajem"
-          className="flex items-center justify-center border border-graphite/25 px-6 py-3.5 font-sans text-sm uppercase tracking-[0.08em] text-graphite transition-colors hover:border-graphite"
+          className="rounded-full flex items-center justify-center border border-graphite/25 px-6 py-3.5 font-sans text-sm uppercase tracking-[0.08em] text-graphite transition-colors hover:border-graphite"
         >
           Mám zájem
         </a>

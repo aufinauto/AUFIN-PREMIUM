@@ -36,7 +36,7 @@ export default function FinanceSection() {
           <Reveal delay={0.2} className="mt-10">
             <Link
               href="/financovani"
-              className="inline-flex items-center justify-center bg-graphite px-7 py-3.5 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-accent"
+              className="rounded-full inline-flex items-center justify-center bg-graphite px-7 py-3.5 font-sans text-sm lg:px-10 lg:py-4 lg:text-[15px] uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-accent"
             >
               Spočítat financování
             </Link>
@@ -49,7 +49,7 @@ export default function FinanceSection() {
             alt="Interiér vozu"
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="h-full w-full"
-          quality={90}
+          quality={95}
         />
         </Reveal>
       </div>

@@ -12,7 +12,7 @@ export default function SellCarSection() {
             alt="Výkup a protiúčet vozu"
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="h-full w-full"
-          quality={90}
+          quality={95}
         />
         </Reveal>
 
@@ -37,7 +37,7 @@ export default function SellCarSection() {
           <Reveal delay={0.18} className="mt-9">
             <Link
               href="/vykup-vozidel"
-              className="inline-flex items-center justify-center bg-accent px-7 py-3.5 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-graphite"
+              className="inline-flex items-center justify-center rounded-full bg-accent px-7 py-3.5 font-sans text-sm lg:px-10 lg:py-4 lg:text-[15px] uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-graphite"
             >
               Nechat ocenit vůz
             </Link>

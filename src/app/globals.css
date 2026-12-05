@@ -4,6 +4,8 @@
   /* Surfaces */
   --color-paper: #fbfaf7;
   --color-white: #ffffff;
+  --color-surface: #ffffff;
+  --color-ink: #17181a;
   --color-stone-50: #f7f5f1;
   --color-stone-100: #f1eee7;
   --color-stone-200: #e6e1d7;
@@ -43,6 +45,8 @@
 @theme inline {
   --color-paper: var(--color-paper);
   --color-white: var(--color-white);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-ink);
   --color-stone-50: var(--color-stone-50);
   --color-stone-100: var(--color-stone-100);
   --color-stone-200: var(--color-stone-200);
@@ -215,3 +219,4 @@ body {
     scroll-behavior: auto !important;
   }
 }
+

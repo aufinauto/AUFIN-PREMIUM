@@ -30,7 +30,7 @@ export default async function FeaturedCars() {
       <div className="mt-6 flex justify-center sm:hidden">
         <Link
           href="/vozy"
-          className="inline-flex items-center border border-graphite/25 px-6 py-3 font-sans text-sm uppercase tracking-[0.08em] text-graphite"
+          className="inline-flex items-center border-b border-graphite/60 pb-1 font-sans text-sm uppercase tracking-[0.1em] text-graphite"
         >
           Zobrazit všechny vozy
         </Link>

@@ -67,7 +67,7 @@ export default async function FinancovaniPage({
             priority
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="h-full w-full object-cover object-center"
-          quality={90}
+          quality={95}
         />
         </Reveal>
       </div>
@@ -163,7 +163,7 @@ export default async function FinancovaniPage({
                 alt="Interiér vozu"
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="h-full w-full"
-          quality={90}
+          quality={95}
         />
             </Reveal>
           </div>

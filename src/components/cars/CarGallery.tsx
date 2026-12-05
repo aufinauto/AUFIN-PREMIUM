@@ -34,11 +34,11 @@ export default function CarGallery({
             alt={title}
             priority
             sizes="100vw"
-            quality={90}
+            quality={95}
             className="h-full w-full transition-transform duration-700 ease-[var(--ease-premium)] group-hover:scale-[1.03]"
           />
           {photos.length > 1 ? (
-            <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-4 py-2 font-sans text-xs font-medium uppercase tracking-[0.08em] text-white shadow-lg">
+            <span className="absolute left-1/2 top-1/2 hidden md:flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-accent px-4 py-2 font-sans text-xs font-medium uppercase tracking-[0.08em] text-white shadow-lg">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <rect x="3" y="3" width="18" height="18" rx="2" />
                 <circle cx="8.5" cy="8.5" r="1.5" />
@@ -62,11 +62,11 @@ export default function CarGallery({
                   src={photo}
                   alt={`${title} — fotografie ${i + 2}`}
                   sizes="20vw"
-                  quality={85}
+                  quality={95}
                   className="h-full w-full transition-transform duration-700 ease-[var(--ease-premium)] group-hover:scale-[1.03]"
                 />
                 {i === 4 && photos.length > 6 ? (
-                  <div className="absolute inset-0 flex items-center justify-center bg-graphite/55">
+                  <div className="absolute inset-0 flex items-center justify-center bg-ink/55">
                     <span className="font-sans text-xs uppercase tracking-[0.08em] text-white">
                       +{photos.length - 6}
                     </span>
@@ -90,7 +90,7 @@ export default function CarGallery({
             alt={title}
             priority
             sizes="(min-width: 640px) 66vw, 100vw"
-            quality={90}
+            quality={95}
             className="h-full w-full transition-transform duration-700 ease-[var(--ease-premium)] group-hover:scale-[1.03]"
           />
         </button>
@@ -106,11 +106,11 @@ export default function CarGallery({
               src={photo}
               alt={`${title} — fotografie ${i + 2}`}
               sizes="(min-width: 640px) 33vw, 100vw"
-              quality={90}
+              quality={95}
               className="h-full w-full transition-transform duration-700 ease-[var(--ease-premium)] group-hover:scale-[1.03]"
             />
             {i === 1 && photos.length > 3 ? (
-              <div className="absolute inset-0 flex items-center justify-center bg-graphite/55">
+              <div className="absolute inset-0 flex items-center justify-center bg-ink/55">
                 <span className="font-sans text-sm uppercase tracking-[0.1em] text-white">
                   Zobrazit všech {photos.length} fotografií
                 </span>

@@ -3,7 +3,7 @@
 import type { SortOption } from "@/lib/filters";
 
 const options: { value: SortOption; label: string }[] = [
-  { value: "newest", label: "Nejnovější" },
+  { value: "newest", label: "Výchozí" },
   { value: "price-asc", label: "Cena od nejnižší" },
   { value: "price-desc", label: "Cena od nejvyšší" },
   { value: "mileage-asc", label: "Nejnižší nájezd" },
@@ -22,7 +22,7 @@ export default function SortSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as SortOption)}
-        className="cursor-pointer appearance-none border border-stone-200 bg-transparent py-2.5 pl-4 pr-9 font-sans text-[13px] text-graphite-soft transition-colors hover:border-graphite hover:text-graphite focus:outline-none"
+        className="cursor-pointer appearance-none rounded-full border border-stone-200 bg-stone-50 py-2.5 pl-5 pr-10 font-sans text-[13px] text-graphite-soft transition-colors hover:border-graphite hover:text-graphite focus:outline-none"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>
@@ -37,7 +37,7 @@ export default function SortSelect({
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
-        className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-graphite-soft"
+        className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-graphite-soft"
       >
         <path d="m6 9 6 6 6-6" />
       </svg>

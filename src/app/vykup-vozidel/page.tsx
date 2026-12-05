@@ -24,7 +24,7 @@ const steps = [
   {
     number: "01",
     title: "Pošlete nám informace o voze",
-    description: "Značka, model, rok výroby, nájezd, VIN, výbava a fotografie.",
+    description: "Značka, model, rok výroby, nájezd a vaše představa o ceně.",
   },
   {
     number: "02",
@@ -74,7 +74,7 @@ const faqs = [
   },
   {
     q: "Musím přijet s autem do Prahy?",
-    a: "Ne. K prvnímu posouzení stačí vyplnit formulář a přiložit fotografie vozu. S výkupem pomáháme zákazníkům z celé České republiky — prohlídku a předání vozu domluvíme individuálně.",
+    a: "Ne. K prvnímu posouzení stačí vyplnit krátký formulář. S výkupem pomáháme zákazníkům z celé České republiky — prohlídku a předání vozu domluvíme individuálně.",
   },
   {
     q: "Vykupujete auta na úvěr nebo leasing?",
@@ -82,7 +82,7 @@ const faqs = [
   },
   {
     q: "Vykupujete havarovaná auta?",
-    a: "Ano, vykupujeme i havarovaná a poškozená auta. Pošlete nám informace o voze a fotografie poškození a připravíme vám individuální nabídku.",
+    a: "Ano, vykupujeme i havarovaná a poškozená auta. Pošlete nám informace o voze, ozveme se vám a o stavu se podrobně domluvíme. Poté připravíme individuální nabídku.",
   },
   {
     q: "Jaké dokumenty potřebuji k výkupu?",
@@ -151,7 +151,7 @@ export default function VykupVozidelPage() {
           <Reveal delay={0.2} className="mt-10">
             <a
               href="#poptavka"
-              className="inline-flex items-center justify-center bg-graphite px-8 py-4 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-accent"
+              className="rounded-full inline-flex items-center justify-center bg-graphite px-8 py-4 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-accent"
             >
               Chci ocenit vůz
             </a>
@@ -165,7 +165,7 @@ export default function VykupVozidelPage() {
             priority
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="h-full w-full object-cover object-center"
-          quality={90}
+          quality={95}
         />
         </Reveal>
       </div>

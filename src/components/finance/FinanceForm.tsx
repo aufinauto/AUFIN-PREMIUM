@@ -38,7 +38,7 @@ export default function FinanceForm({
 
   if (status === "success") {
     return (
-      <div className="border border-stone-200 bg-white p-8 text-center">
+      <div className="border border-stone-200 bg-surface p-8 text-center">
         <p className="font-display text-2xl text-graphite">Poptávka odeslána.</p>
         <p className="mt-3 font-sans text-sm text-graphite-soft">
           Ozveme se vám s návrhem financování co nejdříve.
@@ -48,7 +48,7 @@ export default function FinanceForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="border border-stone-200 bg-white p-6 sm:p-8">
+    <form onSubmit={handleSubmit} className="border border-stone-200 bg-surface p-6 sm:p-8">
       <h3 className="font-display text-2xl text-graphite">Nezávazně poptat financování</h3>
 
       <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -129,7 +129,7 @@ export default function FinanceForm({
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-6 flex w-full items-center justify-center bg-graphite px-6 py-3.5 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent disabled:opacity-40 sm:w-auto sm:px-10"
+        className="rounded-full mt-6 flex w-full items-center justify-center bg-graphite px-6 py-3.5 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent disabled:opacity-40 sm:w-auto sm:px-10"
       >
         {status === "submitting" ? "Odesílám…" : "Nezávazně poptat financování"}
       </button>

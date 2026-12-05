@@ -66,7 +66,7 @@ export default function ONasPage() {
             alt="Showroom ICONcars"
             sizes="100vw"
             className="h-full w-full object-cover"
-          quality={90}
+          quality={95}
         />
         </div>
       </Reveal>
@@ -123,13 +123,13 @@ export default function ONasPage() {
           <Reveal delay={0.15} className="mt-10 flex flex-col gap-4 sm:flex-row">
             <Link
               href="/vozy"
-              className="inline-flex items-center justify-center bg-graphite px-8 py-4 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-accent"
+              className="rounded-full inline-flex items-center justify-center bg-graphite px-8 py-4 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-accent"
             >
               Prohlédnout vozy
             </Link>
             <Link
               href="/kontakt"
-              className="inline-flex items-center justify-center border border-graphite px-8 py-4 font-sans text-sm uppercase tracking-[0.08em] text-graphite transition-colors duration-300 hover:bg-graphite hover:text-white"
+              className="rounded-full inline-flex items-center justify-center border border-graphite px-8 py-4 font-sans text-sm uppercase tracking-[0.08em] text-graphite transition-colors duration-300 hover:bg-graphite hover:text-white"
             >
               Kontaktovat nás
             </Link>

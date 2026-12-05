@@ -30,7 +30,7 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="relative border border-stone-200 bg-white p-8 text-center sm:p-10">
+      <div className="relative border border-stone-200 bg-surface p-8 text-center sm:p-10">
         <span className="absolute inset-x-0 top-0 h-1 bg-accent" />
         <p className="font-display text-2xl text-graphite">Zpráva odeslána.</p>
         <p className="mt-3 font-sans text-sm text-graphite-soft">
@@ -43,7 +43,7 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative border border-stone-200 bg-white px-6 pb-6 pt-6 sm:px-10 sm:pb-10 sm:pt-8"
+      className="relative border border-stone-200 bg-surface px-6 pb-6 pt-6 sm:px-10 sm:pb-10 sm:pt-8"
     >
       <span className="absolute inset-x-0 top-0 h-1 bg-accent" />
 
@@ -104,7 +104,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-6 flex w-full items-center justify-center bg-graphite px-6 py-3.5 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent disabled:opacity-40 sm:w-auto sm:px-10"
+        className="rounded-full mt-6 flex w-full items-center justify-center bg-graphite px-6 py-3.5 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent disabled:opacity-40 sm:w-auto sm:px-10"
       >
         {status === "submitting" ? "Odesílám…" : "Odeslat zprávu"}
       </button>

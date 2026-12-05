@@ -1,5 +1,4 @@
 import type { EquipmentGroup } from "@/lib/types";
-import { StaggerGroup, StaggerItem } from "@/components/ui/StaggerReveal";
 
 export default function CarEquipment({ equipment }: { equipment: EquipmentGroup[] }) {
   const items = Array.from(new Set(equipment.flatMap((g) => g.items))).sort((a, b) =>
@@ -7,10 +6,9 @@ export default function CarEquipment({ equipment }: { equipment: EquipmentGroup[
   );
 
   return (
-    <StaggerGroup className="grid grid-cols-1 gap-x-10 gap-y-2.5 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-x-10 gap-y-2.5 sm:grid-cols-2">
       {items.map((item) => (
-        <StaggerItem key={item}>
-          <p className="flex items-start gap-3 font-sans text-[14.5px] text-graphite-soft">
+        <p key={item} className="flex items-start gap-3 font-sans text-[14.5px] text-graphite-soft">
             <svg
               width="14"
               height="14"
@@ -24,8 +22,7 @@ export default function CarEquipment({ equipment }: { equipment: EquipmentGroup[
             </svg>
             {item}
           </p>
-        </StaggerItem>
       ))}
-    </StaggerGroup>
+    </div>
   );
 }

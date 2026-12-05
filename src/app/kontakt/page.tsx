@@ -46,7 +46,7 @@ export default function KontaktPage() {
               alt="Partnerský showroom SilverCars"
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="h-full w-full object-cover"
-          quality={90}
+          quality={95}
         />
           </Reveal>
 

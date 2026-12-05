@@ -62,7 +62,7 @@ export default function HeaderSearch({ cars }: { cars: Car[] }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute right-0 top-12 w-[92vw] max-w-sm border border-stone-200 bg-white/95 p-2 shadow-[0_20px_60px_-15px_rgba(23,24,26,0.2)] backdrop-blur-md sm:w-96"
+            className="absolute right-0 top-12 w-[92vw] max-w-sm border border-stone-200 bg-surface/95 p-2 shadow-[0_20px_60px_-15px_rgba(23,24,26,0.2)] backdrop-blur-md sm:w-96"
           >
             <input
               ref={inputRef}

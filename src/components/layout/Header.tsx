@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import HeaderSearch from "./HeaderSearch";
 import MobileMenu from "./MobileMenu";
+import LogoMark from "@/components/ui/LogoMark";
 import HomeLogoLink from "@/components/ui/HomeLogoLink";
 import type { Car } from "@/lib/types";
 
@@ -16,7 +16,7 @@ const NAV_LINKS = [
   { href: "/kontakt", label: "Kontakt" },
 ];
 
-export default function Header({ cars }: { cars: Car[] }) {
+export default function Header(_props: { cars: Car[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
@@ -46,7 +46,7 @@ export default function Header({ cars }: { cars: Car[] }) {
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-500 ease-[var(--ease-premium)] ${
           scrolled
-            ? "border-b border-stone-200 bg-white/85 backdrop-blur-md"
+            ? "border-b border-stone-200 bg-surface/85 backdrop-blur-md"
             : "border-b border-transparent bg-transparent"
         }`}
       >
@@ -55,9 +55,12 @@ export default function Header({ cars }: { cars: Car[] }) {
             scrolled ? "h-16" : "h-20"
           }`}
         >
-          <HomeLogoLink className="flex items-center font-sans text-[21px] tracking-tight text-graphite transition-opacity duration-300 hover:opacity-70">
-            <span className="font-extrabold">ICON</span>
-            <span className="font-light">cars</span>
+          <HomeLogoLink className="flex items-center gap-2.5 font-sans text-[21px] tracking-tight text-graphite transition-opacity duration-300 hover:opacity-70">
+            <LogoMark className="h-8 w-8" />
+            <span>
+              <span className="font-extrabold">ICON</span>
+              <span className="font-light">cars</span>
+            </span>
           </HomeLogoLink>
 
           <nav className="hidden items-center gap-9 lg:flex">
@@ -73,10 +76,9 @@ export default function Header({ cars }: { cars: Car[] }) {
           </nav>
 
           <div className="flex items-center gap-1 sm:gap-2">
-            <HeaderSearch cars={cars} />
             <Link
               href="/vykup-vozidel"
-              className="ml-2 hidden items-center rounded-full border border-accent/50 px-5 py-2.5 font-sans text-[13px] uppercase tracking-[0.1em] text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-white lg:inline-flex"
+              className="hidden items-center rounded-full border border-accent/50 px-5 py-2.5 font-sans text-[13px] uppercase tracking-[0.1em] text-accent transition-all duration-300 hover:border-accent hover:bg-accent hover:text-white lg:inline-flex"
             >
               Nabídnout vůz
             </Link>

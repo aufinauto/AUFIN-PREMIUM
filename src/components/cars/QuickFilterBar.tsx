@@ -30,7 +30,7 @@ function chevron(open: boolean) {
 }
 
 const triggerClass =
-  "inline-flex items-center gap-2 border border-stone-200 px-4 py-2.5 font-sans text-[13px] text-graphite-soft transition-colors hover:border-graphite hover:text-graphite";
+  "inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-5 py-2.5 font-sans text-[13px] text-graphite-soft transition-colors hover:border-graphite hover:bg-surface hover:text-graphite";
 
 export default function QuickFilterBar({
   cars,
@@ -175,7 +175,7 @@ export default function QuickFilterBar({
       <button
         type="button"
         onClick={onOpenAll}
-        className="inline-flex items-center gap-2 border border-graphite px-4 py-2.5 font-sans text-[13px] text-graphite transition-colors hover:bg-graphite hover:text-white"
+        className="inline-flex items-center gap-2 rounded-full bg-graphite px-5 py-2.5 font-sans text-[13px] text-white transition-colors hover:bg-accent"
       >
         Všechny filtry
         {activeCount > 0 ? (

@@ -44,7 +44,7 @@ export default function Lightbox({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
-      className="fixed inset-0 z-[60] flex flex-col bg-graphite"
+      className="fixed inset-0 z-[60] flex flex-col bg-ink"
       onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touchStartX == null) return;
@@ -95,7 +95,7 @@ export default function Lightbox({
               src={photos[index]}
               alt={`${title} — fotografie ${index + 1}`}
               sizes="(min-width: 1024px) 60vw, 100vw"
-              quality={90}
+              quality={95}
               className="h-full w-full"
             />
           </motion.div>

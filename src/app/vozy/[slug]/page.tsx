@@ -112,7 +112,7 @@ export default async function CarDetailPage({
   };
 
   return (
-    <div className="pb-24 lg:pb-0">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -144,19 +144,19 @@ export default async function CarDetailPage({
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/vozy"
-                className="inline-flex items-center justify-center bg-graphite px-6 py-3 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-accent"
+                className="rounded-full inline-flex items-center justify-center bg-graphite px-6 py-3 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-accent"
               >
                 Aktuální nabídka
               </Link>
               <a
                 href="#zajem"
-                className="inline-flex items-center justify-center border border-graphite px-6 py-3 font-sans text-sm uppercase tracking-[0.08em] text-graphite transition-colors duration-300 hover:bg-graphite hover:text-white"
+                className="rounded-full inline-flex items-center justify-center border border-graphite px-6 py-3 font-sans text-sm uppercase tracking-[0.08em] text-graphite transition-colors duration-300 hover:bg-graphite hover:text-white"
               >
                 Poptat podobný vůz
               </a>
               <Link
                 href="/vykup-vozidel"
-                className="inline-flex items-center justify-center border border-graphite px-6 py-3 font-sans text-sm uppercase tracking-[0.08em] text-graphite transition-colors duration-300 hover:bg-graphite hover:text-white"
+                className="rounded-full inline-flex items-center justify-center border border-graphite px-6 py-3 font-sans text-sm uppercase tracking-[0.08em] text-graphite transition-colors duration-300 hover:bg-graphite hover:text-white"
               >
                 Výkup vašeho vozu
               </Link>
@@ -169,7 +169,7 @@ export default async function CarDetailPage({
         <CarGallery photos={car.photos} title={name} />
       </div>
 
-      <div className="mx-auto max-w-[1440px] px-6 py-12 lg:px-10 lg:py-16">
+      <div className="mx-auto max-w-[1440px] px-6 pb-8 pt-12 lg:px-10 lg:py-16">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1fr_380px] lg:items-start">
           <div>
             <Reveal>
@@ -241,7 +241,7 @@ export default async function CarDetailPage({
             </div>
           </Reveal>
           <Reveal delay={0.05}>
-            <div>
+            <div id="financovani" className="scroll-mt-28">
               <p className="mb-2 font-sans text-xs uppercase tracking-[0.22em] text-accent">
                 Financování
               </p>
@@ -251,7 +251,7 @@ export default async function CarDetailPage({
               <FinanceCalculator
                 initialPrice={car.price}
                 ctaHref={`/financovani?vuz=${car.slug}`}
-                className="pb-10 sm:pb-14"
+                className=""
               />
             </div>
           </Reveal>

@@ -53,9 +53,9 @@ export default function PhotoManager({
         const file = files[i];
         const target = uploadTargets[i];
         try {
-          // Phone photos are often 5+ MB / 4000+ px — shrink to 2560 px at high
+          // Phone photos are often 5+ MB / 4000+ px — shrink to max 3840 px at very high
           // quality so the site loads them fast without visible quality loss.
-          const body = await compressImage(file, 2560, 0.88);
+          const body = await compressImage(file, 3840, 0.95);
           const res = await fetch(target.signedUrl, {
             method: "PUT",
             headers: { "Content-Type": body.type || file.type || "application/octet-stream" },

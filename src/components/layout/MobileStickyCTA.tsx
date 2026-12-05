@@ -17,7 +17,10 @@ export default function MobileStickyCTA({ cars }: { cars: Car[] }) {
   const car = slug ? cars.find((c) => c.slug === slug) : null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-stone-200 bg-white/95 backdrop-blur-md lg:hidden">
+    <>
+      {/* Spacer so the fixed bar never covers the last footer lines */}
+      <div aria-hidden className="h-16 bg-ink lg:hidden" />
+    <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-stone-200 bg-surface/95 backdrop-blur-md lg:hidden">
       <a
         href={`tel:${PHONE}`}
         aria-label={`Zavolat na ${PHONE_DISPLAY}`}
@@ -42,7 +45,7 @@ export default function MobileStickyCTA({ cars }: { cars: Car[] }) {
       </a>
       {car ? (
         <Link
-          href={`/financovani?vuz=${car.slug}`}
+          href="#financovani"
           className="flex flex-col items-center justify-center gap-1 bg-graphite py-3 font-sans text-[11px] uppercase tracking-[0.08em] text-white"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -53,5 +56,6 @@ export default function MobileStickyCTA({ cars }: { cars: Car[] }) {
         </Link>
       ) : null}
     </div>
+    </>
   );
 }

@@ -37,7 +37,7 @@ export default function FinanceCalculator({
   );
 
   return (
-    <div className={`border border-stone-200 bg-white p-6 sm:p-8 ${className}`}>
+    <div className={`border border-stone-200 bg-surface p-6 sm:p-8 ${className}`}>
       {priceEditable ? (
         <div className="mb-7">
           <label className="mb-2 block font-sans text-xs uppercase tracking-[0.14em] text-graphite-faint">
@@ -124,7 +124,7 @@ export default function FinanceCalculator({
 
       <Link
         href={ctaHref}
-        className="mt-6 flex w-full items-center justify-center bg-graphite px-6 py-3.5 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent"
+        className="rounded-full mt-6 flex w-full items-center justify-center bg-graphite px-6 py-3.5 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent"
       >
         {ctaLabel}
       </Link>
