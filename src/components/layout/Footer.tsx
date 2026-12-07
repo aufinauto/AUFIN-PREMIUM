@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import HomeLogoLink from "@/components/ui/HomeLogoLink";
 import LogoMark from "@/components/ui/LogoMark";
+import { CONSENT_OPEN_EVENT } from "@/lib/analytics";
 
 const columns = [
   {
@@ -12,6 +13,11 @@ const columns = [
       { href: "/vozy", label: "Vozy" },
       { href: "/financovani", label: "Financování" },
       { href: "/vykup-vozidel", label: "Výkup vozidel" },
+      { href: "/vykup-vozidel/oceneni-vozidla", label: "Ocenění auta zdarma" },
+      { href: "/vykup-vozidel/protiucet", label: "Protiúčet" },
+      { href: "/vykup-vozidel/leasingova-auta", label: "Auta na leasing a úvěr" },
+      { href: "/vykup-vozidel/firemni-vozy", label: "Firemní vozy" },
+      { href: "/poradna", label: "Poradna" },
       { href: "/o-nas", label: "O nás" },
       { href: "/kontakt", label: "Kontakt" },
     ],
@@ -110,7 +116,14 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} ICONcars. Všechna práva vyhrazena. —
             Dejvetech s.r.o., IČO 22491872, DIČ CZ22491872, Humpolecká 1886/26,
-            Krč, 140 00 Praha, spisová značka C 417382/MSPH Městský soud v Praze{" "}
+            Krč, 140 00 Praha, spisová značka C 417382/MSPH Městský soud v Praze.{" "}
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))}
+              className="underline underline-offset-2 transition-colors hover:text-white/80"
+            >
+              Nastavení cookies
+            </button>{" "}
             <Link
               href="/admin"
               aria-label="Administrace"

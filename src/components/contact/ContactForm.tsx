@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Field, Input, Textarea } from "@/components/ui/FormField";
 import { submitLead } from "@/lib/submitLead";
-import { trackEvent } from "@/lib/analytics";
+import { trackLead } from "@/lib/analytics";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -22,7 +22,7 @@ export default function ContactForm() {
     try {
       await submitLead("contact", Object.fromEntries(form.entries()));
       setStatus("success");
-      trackEvent("generate_lead", { form_name: "kontakt" });
+      trackLead("contact", { form_name: "kontakt" });
     } catch {
       setStatus("error");
     }
@@ -42,6 +42,7 @@ export default function ContactForm() {
 
   return (
     <form
+      data-lead-form="contact"
       onSubmit={handleSubmit}
       className="relative border border-stone-200 bg-surface px-6 pb-6 pt-6 sm:px-10 sm:pb-10 sm:pt-8"
     >

@@ -65,7 +65,7 @@ export default function Hero() {
                 className="flex items-center gap-3 font-sans text-sm font-normal tracking-[0.04em] text-white/75 sm:text-base"
               >
                 <span aria-hidden className="h-px w-8 bg-accent-soft" />
-                Prémiové, luxusní a sportovní vozy v Praze
+                Prověřené ojeté vozy, výkup a financování v Praze
               </motion.h1>
 
               <p className="mt-4 max-w-4xl font-display text-[9vw] font-normal leading-[1] text-white sm:text-[5vw] lg:text-[3.1rem] xl:text-[4rem]">
@@ -99,7 +99,7 @@ export default function Hero() {
                   href="/vykup-vozidel"
                   className="inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full border border-white/40 px-7 py-4 font-sans text-[14px] uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:border-white hover:bg-white/10"
                 >
-                  Nabídnout svůj vůz
+                  Zjistit výkupní cenu
                 </Link>
               </div>
             </motion.div>

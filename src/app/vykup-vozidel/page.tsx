@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import Reveal from "@/components/ui/Reveal";
-import { StaggerGroup, StaggerItem } from "@/components/ui/StaggerReveal";
+import Link from "next/link";
 import SellCarForm from "@/components/sell/SellCarForm";
-import PhotoImage from "@/components/ui/PhotoImage";
 import FaqAccordion from "@/components/ui/FaqAccordion";
-import { NAP } from "@/lib/site";
+import { NAP, SITE_URL } from "@/lib/site";
 
-const title = "Výkup aut Praha | Prémiové a sportovní vozy";
+const title = "Výkup aut Praha | Rychle, férově a bez starostí";
 const description =
-  "Výkup aut v Praze a po celé ČR. Nezávazné ocenění vozu, výkup prémiových i sportovních aut, vozů na úvěr či leasing. Administrativu a přepis vyřešíme za vás.";
+  "Výkup aut v Praze a po celé ČR. Pošlete údaje o voze a připravíme individuální nabídku zdarma a nezávazně. Vykupujeme i auta na leasing nebo úvěr, smlouvu a přepis vyřešíme za vás.";
 
 export const metadata: Metadata = {
   title,
@@ -22,67 +20,102 @@ export const metadata: Metadata = {
 
 const steps = [
   {
-    number: "01",
-    title: "Pošlete nám informace o voze",
-    description: "Značka, model, rok výroby, nájezd a vaše představa o ceně.",
+    title: "Pošlete údaje o voze",
+    description: "Značka, model, rok, nájezd a telefon. VIN a cenová představa jsou nepovinné.",
   },
   {
-    number: "02",
-    title: "Vůz předběžně oceníme",
-    description: "Na základě informací vám připravíme orientační nabídku.",
+    title: "Ozveme se s nabídkou",
+    description: "Po prověření údajů vám připravíme individuální nabídku, zdarma a nezávazně.",
   },
   {
-    number: "03",
-    title: "Prohlédneme vůz",
-    description: "Ověříme stav, historii a dokumentaci vozu.",
-  },
-  {
-    number: "04",
-    title: "Dokončíme výkup",
-    description: "Podepíšeme smlouvu, vyřešíme platbu a administrativu.",
+    title: "Dohodneme předání",
+    description: "Prohlédneme vůz, podepíšeme smlouvu, vyřešíme platbu a přepis.",
   },
 ];
 
-const whatWeBuy = [
-  "Osobní automobily napříč značkami, palivy i kategoriemi",
-  "Prémiové a sportovní vozy — naše dlouhodobá specializace",
-  "Doplacené i financované vozy — pomůžeme vyplatit zůstatek úvěru nebo leasingu",
-  "Vozy k okamžitému výkupu i jako protiúčet při koupi jiného vozu z naší nabídky",
+const advantages = [
+  {
+    title: "Individuální ocenění",
+    text: "Každý vůz posuzujeme zvlášť podle stavu, historie a poptávky na trhu, ne podle anonymního automatu.",
+  },
+  {
+    title: "Přehledný postup",
+    text: "Víte, co se bude dít v každém kroku. Nabídka je nezávazná a rozhodnutí je na vás.",
+  },
+  {
+    title: "Administrativu řešíme my",
+    text: "Smlouvu, přepis vozidla i související papírování vyřídíme za vás.",
+  },
+  {
+    title: "Vykoupíme i financovaný vůz",
+    text: "Vykupujeme i auta na úvěr nebo leasing. Podmínky domluvíme individuálně.",
+  },
+];
+
+const situations = [
+  {
+    href: "/vykup-vozidel/leasingova-auta",
+    label: "Auto na leasing nebo úvěr",
+    text: "Vykupujeme i vozy, které jsou na leasing nebo úvěr.",
+  },
+  {
+    href: "/vykup-vozidel/protiucet",
+    label: "Protiúčet",
+    text: "Vaše auto proti vozu z naší nabídky, doplatíte jen rozdíl.",
+  },
+  {
+    href: "/vykup-vozidel/firemni-vozy",
+    label: "Firemní vozy",
+    text: "Výkup vozů firem a podnikatelů, včetně vozů s odpočtem DPH.",
+  },
+  {
+    href: "/vykup-vozidel/oceneni-vozidla",
+    label: "Ocenění auta zdarma",
+    text: "Co ovlivňuje cenu a jak získat přesnější nabídku.",
+  },
 ];
 
 const priceFactors = [
   "Značka, model a motorizace",
-  "Rok výroby",
-  "Nájezd kilometrů",
-  "Technický stav",
-  "Stav karoserie a interiéru",
-  "Výbava",
-  "Servisní historie",
-  "Původ vozidla",
-  "Počet majitelů",
+  "Rok výroby a nájezd kilometrů",
+  "Technický stav, karoserie a interiér",
+  "Výbava a servisní historie",
+  "Původ vozidla a počet majitelů",
   "Aktuální situace na trhu",
 ];
 
 const faqs = [
   {
     q: "Jak rychle dokážete auto vykoupit?",
-    a: "Ve většině případů dokážeme výkup dokončit během jednoho pracovního dne — pokud máte k dispozici všechny potřebné dokumenty a nevzniknou komplikace, například s doplacením financování.",
+    a: "Ve většině případů dokážeme výkup dokončit během jednoho pracovního dne, pokud máte k dispozici všechny potřebné dokumenty a nevzniknou komplikace, například s doplacením financování.",
   },
   {
     q: "Je ocenění auta zdarma?",
-    a: "Ano. Ocenění vozu je zdarma a nezávazné — odeslání formuláře ani prvotní posouzení vás k ničemu nezavazuje a je jen na vás, zda nabídku přijmete.",
+    a: "Ano. Ocenění vozu je zdarma a nezávazné. Odeslání formuláře ani prvotní posouzení vás k ničemu nezavazuje a je jen na vás, zda nabídku přijmete.",
+  },
+  {
+    q: "Dostanu cenu hned po odeslání formuláře?",
+    a: "Automatický odhad ceny nenabízíme, protože cena závisí na stavu vozu, který z formuláře nepoznáme. Po prověření údajů se vám ozveme s individuální nabídkou.",
+  },
+  {
+    q: "Vykupujete jen prémiová auta?",
+    a: "Ne. Naší specializací jsou prémiové a sportovní vozy, ale vykupujeme i běžné kvalitní ojeté vozy, například Škoda, Volkswagen, CUPRA a další. O zájmu rozhoduje stav, historie a poptávka na trhu.",
   },
   {
     q: "Musím přijet s autem do Prahy?",
-    a: "Ne. K prvnímu posouzení stačí vyplnit krátký formulář. S výkupem pomáháme zákazníkům z celé České republiky — prohlídku a předání vozu domluvíme individuálně.",
+    a: "K prvnímu posouzení stačí vyplnit krátký formulář. S výkupem pomáháme zákazníkům z celé České republiky, prohlídku a předání vozu domluvíme individuálně.",
   },
   {
     q: "Vykupujete auta na úvěr nebo leasing?",
-    a: "Ano. Pokud vůz ještě splácíte, pomůžeme i s vyřešením zůstatku úvěru nebo leasingu jako součástí výkupu.",
+    a: "Ano, vykupujeme i auta na úvěr nebo leasing. Konkrétní podmínky domluvíme individuálně po prvním posouzení.",
   },
   {
     q: "Vykupujete havarovaná auta?",
     a: "Ano, vykupujeme i havarovaná a poškozená auta. Pošlete nám informace o voze, ozveme se vám a o stavu se podrobně domluvíme. Poté připravíme individuální nabídku.",
+  },
+  {
+    q: "Může se cena po prohlídce změnit?",
+    a: "Nabídka vychází z údajů, které nám pošlete. Pokud se stav vozu při prohlídce liší od popisu, otevřeně si to spolu vysvětlíme a o ceně se domluvíme. Čím přesnější údaje a fotky pošlete, tím je to méně pravděpodobné.",
   },
   {
     q: "Jaké dokumenty potřebuji k výkupu?",
@@ -90,237 +123,230 @@ const faqs = [
   },
   {
     q: "Kdy dostanu peníze za auto?",
-    a: "Ve většině případů už do jednoho pracovního dne. Platba probíhá většinou bankovním převodem, po individuální domluvě je možná i platba v hotovosti.",
+    a: "Ve většině případů do jednoho pracovního dne. Platba probíhá většinou bankovním převodem, po individuální domluvě je možná i platba v hotovosti.",
   },
   {
     q: "Vyřídíte přepis vozidla?",
-    a: "Ano. Přepis vozidla a související administrativu vyřídíme my v rámci výkupu — nemusíte nic dalšího zařizovat.",
+    a: "Ano. Přepis vozidla a související administrativu vyřídíme my v rámci výkupu, nemusíte nic dalšího zařizovat.",
   },
 ];
 
-const faqJsonLd = {
+const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
-  })),
+  "@graph": [
+    {
+      "@type": "Service",
+      name: "Výkup automobilů",
+      serviceType: "Výkup ojetých vozidel",
+      url: `${SITE_URL}/vykup-vozidel`,
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: [
+        { "@type": "City", name: "Praha" },
+        { "@type": "Country", name: "Česká republika" },
+      ],
+      description,
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ],
 };
+
+const waHref = `https://wa.me/${NAP.phone.replace("+", "")}`;
 
 export default function VykupVozidelPage() {
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* HERO SECTION */}
-      <div className="grid grid-cols-1 lg:grid-cols-2">
-        <div className="flex flex-col justify-center px-6 py-8 lg:px-16 lg:py-16">
-          <Reveal>
-            <p className="mb-4 font-sans text-xs uppercase tracking-[0.22em] text-accent">
-              Výkup vozidel ICONcars
-            </p>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="max-w-lg font-display text-5xl font-normal leading-[1.05] text-graphite balance sm:text-6xl">
-              Výkup aut v Praze – rychle, férově a bez starostí
-            </h1>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-6 max-w-md text-[17px] leading-relaxed text-graphite-soft">
-              Vykupujeme prémiové, sportovní i běžné osobní vozy v Praze a po
-              celé ČR. Vůz individuálně oceníme, připravíme nabídku výkupu a
-              postaráme se o smlouvy, přepis i související administrativu.
-            </p>
-          </Reveal>
+      {/* HERO + FORMULÁŘ */}
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-6 py-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-10 lg:py-16">
+        <div className="flex flex-col justify-center">
+          <h1 className="max-w-xl font-display text-5xl font-normal leading-[1.05] text-graphite balance sm:text-6xl">
+            Výkup aut v Praze. Rychle, férově a bez starostí.
+          </h1>
+          <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-graphite-soft">
+            Vykupujeme prémiové i běžné ojeté vozy v Praze a po celé ČR. Pošlete
+            základní údaje a připravíme individuální nabídku. Smlouvu, platbu i
+            přepis vyřešíme za vás.
+          </p>
 
-          <Reveal delay={0.15} className="mt-10">
-            <ul className="space-y-3">
-              {["Individuální ocenění vozu", "Peníze za vůz už do 1 pracovního dne", "Kompletní administrativu vyřešíme za vás"].map((b) => (
-                <li key={b} className="flex items-center gap-3">
-                  <span className="h-px w-3 shrink-0 bg-accent" />
-                  <span className="text-sm text-graphite-soft">{b}</span>
+          <ul className="mt-8 space-y-3">
+            {[
+              "Ocenění zdarma a nezávazně",
+              "Peníze ve většině případů do 1 pracovního dne",
+              "Přepis a administrativu vyřídíme my",
+              "Vykupujeme i auta na úvěr nebo leasing",
+            ].map((b) => (
+              <li key={b} className="flex items-center gap-3">
+                <span className="h-px w-4 shrink-0 bg-accent" />
+                <span className="text-[15px] text-graphite-soft">{b}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href="#poptavka"
+              data-cta="vykup_hero"
+              className="inline-flex items-center justify-center rounded-full bg-graphite px-8 py-4 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-accent lg:hidden"
+            >
+              Zjistit výkupní cenu
+            </a>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="vykup_hero"
+              className="inline-flex items-center justify-center rounded-full border border-stone-300 px-7 py-4 font-sans text-sm uppercase tracking-[0.08em] text-graphite transition-colors hover:border-graphite"
+            >
+              Napsat na WhatsApp
+            </a>
+            <a
+              href={`tel:${NAP.phone}`}
+              data-cta="vykup_hero"
+              className="inline-flex items-center justify-center rounded-full border border-stone-300 px-7 py-4 font-sans text-sm uppercase tracking-[0.08em] text-graphite transition-colors hover:border-graphite"
+            >
+              Zavolat
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p className="mb-3 font-display text-2xl text-graphite">Zjistěte výkupní cenu svého vozu</p>
+          <SellCarForm id="poptavka" />
+        </div>
+      </div>
+
+      {/* PROČ NÁM */}
+      <section className="border-t border-stone-200 bg-stone-50">
+        <div className="mx-auto max-w-[1440px] px-6 py-12 lg:px-10 lg:py-16">
+          <h2 className="font-display text-4xl font-normal leading-[1.1] text-graphite sm:text-5xl">
+            Proč prodat auto právě nám
+          </h2>
+          <div className="mt-10 grid grid-cols-1 gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {advantages.map((a) => (
+              <div key={a.title}>
+                <span className="block h-px w-8 bg-accent" />
+                <h3 className="mt-4 font-display text-xl text-graphite">{a.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-graphite-soft">{a.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* POSTUP */}
+      <section className="mx-auto max-w-[1440px] px-6 py-12 lg:px-10 lg:py-16">
+        <h2 className="font-display text-4xl font-normal leading-[1.1] text-graphite sm:text-5xl">
+          Jak výkup probíhá
+        </h2>
+        <ol className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <li key={s.title} className="flex gap-5">
+              <span className="font-display text-3xl text-accent">{i + 1}</span>
+              <div>
+                <h3 className="font-display text-xl text-graphite">{s.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-graphite-soft">{s.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* CO VYKUPUJEME + CENA */}
+      <section className="border-t border-stone-200 bg-stone-50">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 py-12 lg:grid-cols-2 lg:gap-20 lg:px-10 lg:py-16">
+          <div>
+            <h2 className="font-display text-4xl font-normal leading-[1.1] text-graphite sm:text-5xl">
+              Co vykupujeme
+            </h2>
+            <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-graphite-soft">
+              Specializujeme se na prémiové a sportovní vozy, například BMW,
+              Mercedes-Benz, Audi nebo Porsche. Ale zajímají nás i běžné kvalitní
+              ojeté vozy, třeba Škoda, Volkswagen, CUPRA, Volvo nebo Land Rover.
+              O zájmu rozhoduje stav, historie a poptávka na trhu, ne logo na
+              kapotě. Otevřeně vám řekneme, jestli a za kolik můžeme vůz koupit.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-display text-3xl font-normal leading-[1.15] text-graphite sm:text-4xl">
+              Co ovlivňuje výkupní cenu
+            </h2>
+            <ul className="mt-6 space-y-3">
+              {priceFactors.map((b) => (
+                <li key={b} className="flex items-start gap-3">
+                  <span className="mt-3 h-px w-4 shrink-0 bg-accent" />
+                  <span className="text-[15px] leading-relaxed text-graphite-soft">{b}</span>
                 </li>
               ))}
             </ul>
-          </Reveal>
-
-          <Reveal delay={0.2} className="mt-10">
-            <a
-              href="#poptavka"
-              className="rounded-full inline-flex items-center justify-center bg-graphite px-8 py-4 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-accent"
-            >
-              Chci ocenit vůz
-            </a>
-          </Reveal>
-        </div>
-
-        <Reveal y={0} className="relative aspect-[4/3] overflow-hidden lg:aspect-auto">
-          <PhotoImage
-            src="/images/sections/sell-car-hq.jpg"
-            alt="Výkup vozidla ICONcars"
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="h-full w-full object-cover object-center"
-          quality={95}
-        />
-        </Reveal>
-      </div>
-
-      {/* HOW IT WORKS SECTION */}
-      <section className="mx-auto max-w-[1440px] px-6 py-10 lg:px-10 lg:py-16">
-        <Reveal className="mb-16 text-center">
-          <h2 className="font-display text-4xl font-normal leading-[1.1] text-graphite sm:text-5xl">
-            Jak probíhá výkup auta
-          </h2>
-        </Reveal>
-
-        <StaggerGroup className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step) => (
-            <StaggerItem key={step.number}>
-              <div className="flex flex-col">
-                <p className="font-display text-3xl font-normal text-graphite">
-                  {step.number}
-                </p>
-                <h3 className="mt-4 font-display text-lg text-graphite">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-graphite-soft">
-                  {step.description}
-                </p>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </section>
-
-      {/* WHAT WE BUY + PRICE FACTORS */}
-      <div className="border-t border-stone-200 bg-stone-50">
-        <div className="mx-auto max-w-[1440px] px-6 py-10 lg:px-10 lg:py-16">
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
-            <div>
-              <Reveal>
-                <p className="font-sans text-xs uppercase tracking-[0.22em] text-accent">
-                  Co vykupujeme
-                </p>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <h2 className="mt-4 max-w-md font-display text-4xl font-normal leading-[1.1] text-graphite sm:text-5xl">
-                  Vykupujeme vozy různých značek a kategorií
-                </h2>
-              </Reveal>
-              <Reveal delay={0.08}>
-                <p className="mt-6 max-w-md text-[15px] leading-relaxed text-graphite-soft">
-                  Zaměřujeme se především na prémiové, sportovní a zánovní
-                  automobily. Vykupujeme například vozy BMW, Mercedes-Benz,
-                  Audi, Porsche, Volkswagen, Škoda, CUPRA, Volvo, Land Rover a
-                  další.
-                </p>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <ul className="mt-8 space-y-3">
-                  {whatWeBuy.map((b) => (
-                    <li key={b} className="flex items-start gap-3">
-                      <span className="mt-3 h-px w-4 shrink-0 bg-accent" />
-                      <span className="text-[15px] leading-relaxed text-graphite-soft">
-                        {b}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            </div>
-
-            <div>
-              <Reveal>
-                <p className="font-sans text-xs uppercase tracking-[0.22em] text-accent">
-                  Ocenění vozu
-                </p>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <h2 className="mt-4 max-w-md font-display text-4xl font-normal leading-[1.1] text-graphite sm:text-5xl">
-                  Co ovlivňuje výkupní cenu
-                </h2>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <ul className="mt-8 space-y-3">
-                  {priceFactors.map((b) => (
-                    <li key={b} className="flex items-start gap-3">
-                      <span className="mt-3 h-px w-4 shrink-0 bg-accent" />
-                      <span className="text-[15px] leading-relaxed text-graphite-soft">
-                        {b}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            </div>
           </div>
         </div>
-      </div>
-
-      {/* FINANCED CAR SECTION */}
-      <section className="mx-auto max-w-[900px] px-6 py-10 text-center lg:px-10 lg:py-16">
-        <Reveal>
-          <p className="font-sans text-xs uppercase tracking-[0.22em] text-accent">
-            Financovaný vůz
-          </p>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h2 className="mt-4 font-display text-4xl font-normal leading-[1.1] text-graphite sm:text-5xl">
-            Výkup auta na úvěr nebo leasing
-          </h2>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-graphite-soft">
-            Máte vůz, který je stále financovaný? I tak může být výkup možný.
-            Podle konkrétní situace prověříme možnosti doplacení financování a
-            převodu vozidla.
-          </p>
-        </Reveal>
       </section>
 
-      {/* FAQ SECTION */}
-      <div className="border-t border-stone-200 bg-stone-50">
-        <div className="mx-auto max-w-[900px] px-6 py-10 lg:px-10 lg:py-16">
-          <Reveal className="mb-12 text-center">
-            <h2 className="font-display text-4xl font-normal leading-[1.1] text-graphite sm:text-5xl">
-              Časté otázky k výkupu
-            </h2>
-          </Reveal>
-
-          <Reveal delay={0.05}>
-            <FaqAccordion items={faqs} />
-          </Reveal>
-
-          <Reveal delay={0.1} className="mt-10 text-center">
-            <p className="text-[15px] text-graphite-soft">
-              Máte jinou otázku? Napište nám na{" "}
-              <a href={`mailto:${NAP.email}`} className="underline-reveal text-graphite">
-                {NAP.email}
-              </a>{" "}
-              nebo zavolejte na{" "}
-              <a href={`tel:${NAP.phone}`} className="underline-reveal text-graphite">
-                {NAP.phoneDisplay}
-              </a>
-              .
-            </p>
-          </Reveal>
+      {/* SITUACE */}
+      <section className="mx-auto max-w-[1440px] px-6 py-12 lg:px-10 lg:py-16">
+        <h2 className="font-display text-4xl font-normal leading-[1.1] text-graphite sm:text-5xl">
+          Máte specifickou situaci?
+        </h2>
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {situations.map((s) => (
+            <Link
+              key={s.href}
+              href={s.href}
+              className="group border border-stone-200 bg-surface p-6 transition-colors hover:border-graphite"
+            >
+              <p className="font-display text-xl text-graphite group-hover:text-accent">{s.label}</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-graphite-soft">{s.text}</p>
+            </Link>
+          ))}
         </div>
-      </div>
+      </section>
 
-      {/* FORM SECTION */}
-      <div id="poptavka" className="mx-auto max-w-[1000px] scroll-mt-24 px-6 py-10 lg:px-10 lg:py-16">
-        <Reveal className="mb-10 text-center">
-          <p className="font-sans text-xs uppercase tracking-[0.22em] text-accent">Nezávazná poptávka</p>
-          <h2 className="mt-4 font-display text-4xl font-normal leading-[1.1] text-graphite sm:text-5xl">
-            Nechte si zdarma ocenit svůj vůz
+      {/* FAQ */}
+      <section className="border-t border-stone-200 bg-stone-50">
+        <div className="mx-auto max-w-[900px] px-6 py-12 lg:px-10 lg:py-16">
+          <h2 className="mb-10 text-center font-display text-4xl font-normal leading-[1.1] text-graphite sm:text-5xl">
+            Časté otázky k výkupu
           </h2>
-        </Reveal>
-        <SellCarForm />
+          <FaqAccordion items={faqs} />
+          <p className="mt-10 text-center text-[15px] text-graphite-soft">
+            Máte jinou otázku? Napište nám na{" "}
+            <a href={`mailto:${NAP.email}`} className="underline-reveal text-graphite">
+              {NAP.email}
+            </a>{" "}
+            nebo zavolejte na{" "}
+            <a href={`tel:${NAP.phone}`} className="underline-reveal text-graphite">
+              {NAP.phoneDisplay}
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+
+      {/* ZÁVĚREČNÁ VÝZVA */}
+      <div className="bg-ink text-white">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-6 py-12 lg:flex-row lg:items-center lg:px-10">
+          <div>
+            <p className="font-display text-3xl leading-tight">Kolik dostanete za své auto?</p>
+            <p className="mt-2 text-[15px] text-white/65">
+              Stačí základní údaje. Ocenění je zdarma a nezávazné.
+            </p>
+          </div>
+          <a
+            href="#poptavka"
+            data-cta="vykup_zaver"
+            className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-white px-8 py-4 font-sans text-sm uppercase tracking-[0.08em] text-graphite transition-colors hover:bg-accent hover:text-white sm:w-auto"
+          >
+            Zjistit výkupní cenu
+          </a>
+        </div>
       </div>
     </div>
   );

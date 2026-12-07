@@ -7,7 +7,26 @@ function line(label: string, value: unknown): string {
   return `<b>${escapeHtml(label)}:</b> ${escapeHtml(str)}\n`;
 }
 
+function sourceBlock(body: Record<string, unknown>): string {
+  const a = (body.attribution && typeof body.attribution === "object"
+    ? body.attribution
+    : {}) as Record<string, unknown>;
+  const s = (v: unknown) => (typeof v === "string" ? v.slice(0, 80) : "");
+  const parts = [
+    s(body.page) && `stránka ${s(body.page)}`,
+    s(a.landing) && `vstup ${s(a.landing)}`,
+    s(a.referrer) && `z ${s(a.referrer)}`,
+    s(a.utm_source) && `utm ${[s(a.utm_source), s(a.utm_medium), s(a.utm_campaign)].filter(Boolean).join("/")}`,
+  ].filter(Boolean);
+  return parts.length ? line("Zdroj", parts.join(" · ")) : "";
+}
+
 function formatMessage(body: Record<string, unknown>): string | null {
+  const base = formatBase(body);
+  return base ? base + sourceBlock(body) : null;
+}
+
+function formatBase(body: Record<string, unknown>): string | null {
   switch (body.type) {
     case "interest":
       return (
@@ -70,6 +89,13 @@ export async function POST(request: Request) {
   }
 
   const leadBody = body as Record<string, unknown>;
+
+  // Ochrana proti botům: skryté pole "website" musí zůstat prázdné.
+  // Botovi vrátíme "ok", aby nezkoušel dál, ale nic nepošleme.
+  if (typeof leadBody.website === "string" && leadBody.website.trim() !== "") {
+    return NextResponse.json({ ok: true });
+  }
+
   const message = formatMessage(leadBody);
   if (!message) {
     return NextResponse.json({ ok: false, error: "unknown_type" }, { status: 400 });

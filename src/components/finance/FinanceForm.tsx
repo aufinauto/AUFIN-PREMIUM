@@ -3,7 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { CurrencyInput, Field, Input, Select, Textarea } from "@/components/ui/FormField";
 import { submitLead } from "@/lib/submitLead";
-import { trackEvent } from "@/lib/analytics";
+import { trackLead } from "@/lib/analytics";
+import Honeypot from "@/components/ui/Honeypot";
 import type { Car } from "@/lib/types";
 import { displayName } from "@/lib/utils";
 
@@ -30,7 +31,7 @@ export default function FinanceForm({
     try {
       await submitLead("finance", Object.fromEntries(form.entries()));
       setStatus("success");
-      trackEvent("generate_lead", { form_name: "financovani" });
+      trackLead("finance", { form_name: "financovani", has_car: Boolean(form.get("car")) });
     } catch {
       setStatus("error");
     }
@@ -48,7 +49,8 @@ export default function FinanceForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="border border-stone-200 bg-surface p-6 sm:p-8">
+    <form data-lead-form="finance" onSubmit={handleSubmit} className="relative border border-stone-200 bg-surface p-6 sm:p-8">
+      <Honeypot />
       <h3 className="font-display text-2xl text-graphite">Nezávazně poptat financování</h3>
 
       <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">

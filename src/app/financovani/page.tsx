@@ -4,10 +4,54 @@ import Reveal from "@/components/ui/Reveal";
 import PhotoImage from "@/components/ui/PhotoImage";
 import FinanceCalculator from "@/components/finance/FinanceCalculator";
 import FinanceForm from "@/components/finance/FinanceForm";
+import FaqAccordion from "@/components/ui/FaqAccordion";
 
 const description =
-  "Úvěr nebo leasing na ojeté auto podle vašich možností. Spočítejte si orientační splátku a my vám připravíme individuální nabídku financování.";
-const title = "Financování ojetého auta | Úvěr a leasing";
+  "Financování ojetého auta v Praze: úvěr nebo leasing pro soukromé osoby, OSVČ i firmy. Spočítejte si orientační splátku a pošlete nezávaznou poptávku, ozveme se s individuální nabídkou.";
+const title = "Financování ojetého auta v Praze | Úvěr i leasing";
+
+const faqs = [
+  {
+    q: "Kdo financování poskytuje?",
+    a: "ICONcars (Dejvetech s.r.o.) financování sama neposkytuje ani nezprostředkovává. Vaši poptávku předáváme partnerovi, který financování nabízí. Podmínky nabídky a schválení určuje tento partner po posouzení vaší žádosti.",
+  },
+  {
+    q: "Je kalkulačka závazná?",
+    a: "Ne. Výpočet je orientační a nepředstavuje závaznou nabídku. Skutečná splátka závisí na vybraném partnerovi, ceně vozu, akontaci, době splácení a posouzení žadatele.",
+  },
+  {
+    q: "Pro koho je financování určené?",
+    a: "Pro soukromé osoby i pro firmy a podnikatele. U firem se k poptávce uvádí IČO, u OSVČ a firem se může řešit i odpočet DPH.",
+  },
+  {
+    q: "Mohu financovat auto, které není z vaší nabídky?",
+    a: "Ano, rádi zajistíme financování i pro vůz, který není z naší nabídky. Napište nám údaje o voze v poznámce poptávky.",
+  },
+  {
+    q: "Jak rychle se vám ozvete?",
+    a: "Na poptávku obvykle reagujeme do 24 hodin v pracovní dny.",
+  },
+  {
+    q: "Je poptávka závazná?",
+    a: "Ne. Odesláním formuláře se k ničemu nezavazujete. Teprve po schválení a podpisu smlouvy vzniká závazek.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const steps = [
+  { title: "Spočítáte orientační splátku", text: "V kalkulačce si nastavíte cenu, akontaci a dobu splácení." },
+  { title: "Pošlete nezávaznou poptávku", text: "Uvedete kontakt, případně vybraný vůz. Registrace není potřeba." },
+  { title: "Ozveme se s nabídkou", text: "Společně probereme možnosti a připravíme individuální nabídku financování." },
+];
 
 export const metadata: Metadata = {
   title,
@@ -39,6 +83,7 @@ export default async function FinancovaniPage({
 
   return (
     <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <div className="grid grid-cols-1 lg:grid-cols-2">
         <div className="flex flex-col justify-center px-6 py-8 lg:px-16 lg:py-16">
           <Reveal>
@@ -48,16 +93,25 @@ export default async function FinancovaniPage({
           </Reveal>
           <Reveal delay={0.05}>
             <h1 className="max-w-md font-display text-5xl font-normal leading-[1.05] text-graphite balance sm:text-6xl">
-              Financování ojetého auta podle vašich možností
+              Financování ojetého auta v Praze
             </h1>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-graphite-soft">
-              Vyberte si vůz a my vám pomůžeme najít vhodný způsob
-              financování. Spolupracujeme s bankovními a finančními partnery
-              a připravíme individuální nabídku. Rádi zajistíme financování i
-              pro vůz, který není z naší nabídky.
+              Úvěr nebo leasing pro soukromé osoby, OSVČ i firmy. Spočítejte si
+              orientační splátku a pošlete nezávaznou poptávku. Spolupracujeme s
+              bankovními a leasingovými partnery a ozveme se s individuální
+              nabídkou, i pro vůz, který není z naší nabídky.
             </p>
+          </Reveal>
+          <Reveal delay={0.15} className="mt-8">
+            <a
+              href="#poptavka"
+              data-cta="financovani_hero"
+              className="inline-flex items-center justify-center rounded-full bg-graphite px-8 py-4 font-sans text-sm uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-accent"
+            >
+              Zjistit možnosti financování
+            </a>
           </Reveal>
         </div>
         <Reveal y={0} className="relative aspect-[4/3] overflow-hidden lg:aspect-auto">
@@ -130,6 +184,28 @@ export default async function FinancovaniPage({
         </div>
       </div>
 
+      <section className="mx-auto max-w-[1440px] px-6 py-10 lg:px-10 lg:py-14">
+        <h2 className="font-display text-3xl font-normal leading-[1.15] text-graphite sm:text-4xl">
+          Jak financování funguje
+        </h2>
+        <ol className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <li key={s.title} className="flex gap-4">
+              <span className="font-display text-3xl text-accent">{i + 1}</span>
+              <div>
+                <h3 className="font-display text-xl text-graphite">{s.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-graphite-soft">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8 max-w-3xl text-[13px] leading-relaxed text-graphite-faint">
+          Výpočet v kalkulačce je orientační a nepředstavuje závaznou nabídku. ICONcars (Dejvetech s.r.o.)
+          financování sama neposkytuje ani nezprostředkovává, vaši poptávku pouze předáváme partnerovi.
+          Podmínky financování a jeho schválení určuje tento partner po posouzení žádosti.
+        </p>
+      </section>
+
       <div id="poptavka" className="mx-auto max-w-[1440px] scroll-mt-24 px-6 py-6 lg:px-10 lg:py-12">
         <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
@@ -173,6 +249,15 @@ export default async function FinancovaniPage({
           </Reveal>
         </div>
       </div>
+
+      <section className="border-t border-stone-200 bg-stone-50">
+        <div className="mx-auto max-w-[900px] px-6 py-12 lg:px-10 lg:py-16">
+          <h2 className="mb-8 text-center font-display text-3xl font-normal leading-[1.15] text-graphite sm:text-4xl">
+            Časté otázky k financování
+          </h2>
+          <FaqAccordion items={faqs} />
+        </div>
+      </section>
     </div>
   );
 }

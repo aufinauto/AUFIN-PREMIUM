@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Field, Input, Select, Textarea } from "@/components/ui/FormField";
 import { submitLead } from "@/lib/submitLead";
-import { trackEvent } from "@/lib/analytics";
+import { trackLead } from "@/lib/analytics";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -28,7 +28,7 @@ export default function InterestForm({ carLabel }: { carLabel: string }) {
         note: form.get("note"),
       });
       setStatus("success");
-      trackEvent("generate_lead", { form_name: "zajem_o_vuz", car: carLabel });
+      trackLead("interest", { form_name: "zajem_o_vuz", car: carLabel });
     } catch {
       setStatus("error");
     }
@@ -46,7 +46,7 @@ export default function InterestForm({ carLabel }: { carLabel: string }) {
   }
 
   return (
-    <form id="zajem" onSubmit={handleSubmit} className="scroll-mt-24 border border-stone-200 bg-surface p-6 sm:p-8">
+    <form id="zajem" data-lead-form="interest" onSubmit={handleSubmit} className="scroll-mt-24 border border-stone-200 bg-surface p-6 sm:p-8">
       <p className="font-sans text-sm text-graphite-soft">
         {carLabel} — dejte nám vědět a ozveme se vám zpět.
       </p>

@@ -20,7 +20,7 @@ export default function MobileStickyCTA({ cars }: { cars: Car[] }) {
     <>
       {/* Spacer so the fixed bar never covers the last footer lines */}
       <div aria-hidden className="h-16 bg-ink lg:hidden" />
-    <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-stone-200 bg-surface/95 backdrop-blur-md lg:hidden">
+    <div data-sticky-cta className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-stone-200 bg-surface/95 backdrop-blur-md lg:hidden">
       <a
         href={`tel:${PHONE}`}
         aria-label={`Zavolat na ${PHONE_DISPLAY}`}
